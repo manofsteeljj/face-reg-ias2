@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card">
+      <header class="auth-header">
+        <div class="brand-badge" aria-hidden="true">SF</div>
+        <h1>Welcome Back</h1>
+        <p>Sign in using face recognition</p>
+      </header>
+
+      <section class="camera-wrap" aria-label="Face capture area">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+      </section>
+
+      <section class="controls">
+        <input id="username" type="text" placeholder="Username">
+        <button id="startBtn" type="button" class="btn btn-soft">Start Camera</button>
+        <button id="loginBtn" type="button" class="btn btn-primary">Scan Face to Login</button>
+      </section>
+
+      <p class="auth-link-row">
+        Don't have an account?
+        <a href="/register" class="auth-link">Register now</a>
+      </p>
+
+      <p id="status" class="status idle">Status: waiting...</p>
+    </section>
+
+    <section class="info-stack">
+      <article class="info-card info-violet">
+        <p><strong>Secure and Fast:</strong> Login in seconds with just your face.</p>
+      </article>
+      <article class="info-card info-blue">
+        <p><strong>Privacy First:</strong> Face data stays local on this device.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card" id="registerCard">
+      <header class="auth-header">
+        <div class="brand-badge" aria-hidden="true">UP</div>
+        <h1>Create Account</h1>
+        <p>Register using face recognition</p>
+      </header>
+
+      <section class="camera-wrap" aria-label="Face registration area">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+      </section>
+
+      <section class="controls">
+        <label for="username" class="field-label">Username</label>
+        <input id="username" type="text" placeholder="Enter your username">
+        <button id="startBtn" type="button" class="btn btn-soft">Start Camera</button>
+        <button id="registerBtn" type="button" class="btn btn-primary">Register Face</button>
+      </section>
+
+      <p id="status" class="status idle">Status: waiting...</p>
+
+      <p class="auth-link-row">
+        Already have an account?
+        <a href="/" class="auth-link">Sign in</a>
+      </p>
+    </section>
+
+    <section class="info-stack">
+      <article class="info-card info-blue">
+        <p><strong>Privacy Note:</strong> Your face data is stored locally on this device.</p>
+      </article>
+    </section>
+
+    <section id="successView" class="success-view hidden" aria-live="polite">
+      <div class="success-icon">OK</div>
+      <h2>Registration Successful!</h2>
+      <p>Redirecting to login...</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='register.js') }}"></script>
+</body>
+</html>
