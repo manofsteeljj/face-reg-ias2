@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Recognition Web App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="panel hero">
+      <h1>Face Recognition Control Room</h1>
+      <p>Live camera stream with face recognition, emotion estimate, and one-click enrollment/login.</p>
+    </section>
+
+    <section class="panel grid">
+      <div class="camera-wrap">
+        <img id="video" src="{{ url_for('video_feed') }}" alt="Live camera feed">
+      </div>
+
+      <div class="controls">
+        <form id="registerForm" class="card">
+          <h2>Register User</h2>
+          <input type="text" name="name" placeholder="Enter name" required>
+          <button type="submit">Capture and Register</button>
+        </form>
+
+        <form id="loginForm" class="card">
+          <h2>Login User</h2>
+          <input type="text" name="name" placeholder="Enter name" required>
+          <button type="submit">Capture and Authenticate</button>
+        </form>
+
+        <div class="card">
+          <h2>Registered Users</h2>
+          <ul id="usersList">
+            {% for user in users %}
+              <li>{{ user }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div id="status" class="status">Ready.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
